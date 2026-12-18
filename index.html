@@ -68,7 +68,7 @@ dialog{border:0;padding:0;background:#171717;color:inherit;width:min(520px,100%)
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>n.toLocaleString('pt-BR'),pl=(n,a,b)=>nf(n)+' '+(n===1?a:b);
 const ETA=[['novo','A contatar'],['contatado','Contatado'],['atend','Em atendimento'],['agend','Visita agendada'],['visit','Visita concluída'],['prop','Proposta'],['ganha','Venda ganha'],['perd','Descartado']],EN=Object.fromEntries(ETA);
 const KS='crm-felipe-farias-v1',KK='crm-felipe-farias-chave',BL=['Olá, {nome}! Tudo bem?','Recebi o seu contato na planta {tipologia}do {produto}, {local}.','O que você está buscando nessa planta?'],LOC={'Ilha Stay':'aqui na Barra Olímpica'};
-const API='';
+const API='https://script.google.com/macros/s/AKfycbzm3jad5Dxzxu2_f-hyMVGPEQi2GliayQ4CuWDz17TCq3dC7_NPYat8gZkLPETSlcny/exec';
 let L=[],base=[],by={},S={st:{},eq:[],novos:[],bl:[...BL],blm:0,eqx:[],bk:0},N={v:'inicio',p:'',a:'lista'},F={s:'',r:'',t:'',c:'',ret:'',o:'rec',q:''},lim=40,sel=new Set,selOn=false,filOn=false,open=null,dq='',conf='',pula=new Set,fora=new Set;
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),hoje=()=>ymd(new Date),dias=n=>{const x=new Date;x.setDate(x.getDate()+n);return ymd(x)},br=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'',quando=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const semAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),ini=n=>{const w=n.replace(/[^\p{L}\s]/gu,'').trim().split(/\s+/).filter(Boolean);return esc(((w[0]?.[0]||'')+(w.length>1?w.at(-1)[0]:'')).toUpperCase()||'?')};
